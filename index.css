@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Crimson+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Crimson Pro", serif;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes aiBreath {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.05); filter: brightness(1.2); }
+}
+
+@keyframes peacefulGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.2), 0 0 5px rgba(255, 255, 255, 0.1); }
+  50% { box-shadow: 0 0 25px rgba(245, 158, 11, 0.5), 0 0 10px rgba(255, 255, 255, 0.2); }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-peaceful {
+  animation: aiBreath 4s ease-in-out infinite, peacefulGlow 4s ease-in-out infinite;
+}
+
+.peace-ring {
+  position: relative;
+}
+
+.peace-ring::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 2rem;
+  animation: pulse-ring 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.bg-luxury-gradient {
+  background: linear-gradient(-45deg, #f8fafc, #f1f5f9, #f8fafc, #eff6ff);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-[#fbfdff] text-slate-900 antialiased;
+  }
+  
+  .luxury-heading {
+    @apply font-serif italic font-medium;
+  }
+}
+
+/* Custom Scrollbar for Luxury Feel */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
